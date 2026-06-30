@@ -65,7 +65,7 @@ async function createCar2(carData2){
 // createCar1(carData1);
 // createCar2(carData2);
 
-// to get all the car in DB
+// to get/read all the car in DB
 async function readAllCars(){
     try{
       const allCars = await Car.find()
@@ -74,4 +74,81 @@ async function readAllCars(){
         console.log(error)
     }
 }
-readAllCars();
+// readAllCars();
+
+
+// find car with brand Name
+async function readByBrand(brandName){
+    try{
+      const carBrand = await Car.find({brand: brandName});
+      console.log(carBrand);
+    } catch(error){
+        console.log(error);
+    }
+}
+//  readByBrand("Ford")
+
+
+// find car with color Name
+async function readByColor(colorName){
+    try{
+      const carColor = await Car.find({color: colorName})
+      console.log(carColor);
+    } catch(error){
+        console.log(error);
+    }
+}
+// readByColor("Black");
+
+
+
+// find a car with model and Update it's price
+async function updateCarPrice(carModel, dataToUpdate){
+    try{
+      const updatedCarPrice = await Car.findOneAndUpdate({model: carModel}, dataToUpdate, {new: true});
+      console.log(updateCarPrice)
+    } catch(error){
+        console.log("Error in changing data", error);
+    }
+}
+// updateCarPrice("Corolla", {
+// price: 2300000});
+
+
+
+// find a car with model and update it's condition
+async function updateCarCondition(carModel, dataToUpdate){
+    try{
+      const updatedCarCondition = await Car.findOneAndUpdate({model: carModel}, dataToUpdate, {new: true});
+      console.log(updatedCarCondition);
+    } catch(error){
+        console.log("Error in changing data", error);
+    }
+}
+// updateCarCondition("Model S", {condition: "Used"});
+
+
+// create a function to delete Car by id
+async function deleteCarById(carId){
+    try{
+      const deleteCar = await Car.findByIdAndDelete(carId);
+      console.log(deleteCar);
+    } catch(error){
+        console.log("Error in deleting car",error);
+    }
+}
+//  deleteCarById("6a43876c952cf9407211fff3");
+
+
+
+// delete a car by its body style
+async function deleteCarByBodyStyle(carBodyStyle){
+    try{
+      const deletedCar = await Car.findOneAndDelete({
+bodyStyle: carBodyStyle});
+      console.log("This car was delete",deletedCar);
+    } catch(error){
+        console.log("Error in deleting car data", error);
+    }
+}
+// deleteCarByBodyStyle("Coupe");
